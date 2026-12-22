@@ -17,6 +17,7 @@ import {
   CREATOR_WORKFLOWS
 } from './data.js';
 import { PC_AND_ANDROID_MODS, POWER_IDEAS_50 } from './mods-and-gems.js';
+import { CSC_SERVICES_PORTALS, OFFICIAL_PDF_FORMS, PC_MAC_APPS } from './csc-and-apps.js';
 
 const STORAGE_KEYS = {
   bookmarks: 'hariom_universe_bookmarks_v1',
@@ -48,6 +49,10 @@ const state = {
   ideasFilter: 'All',
   ideasSearch: '',
   ideasShowAll: false,
+  cscFilter: 'All',
+  cscSearch: '',
+  appsFilter: 'All',
+  appsSearch: '',
   cryptoData: null,
   cryptoSource: 'Connecting...',
   bookmarks: loadBookmarks()
@@ -762,6 +767,98 @@ function renderIdeas() {
   }).join('');
 }
 
+function renderCSC() {
+  const grid = $('#csc-grid');
+  if (!grid) return;
+  const f = state.cscFilter;
+  const q = state.cscSearch.trim().toLowerCase();
+
+  const source = f === 'PDF Forms' ? OFFICIAL_PDF_FORMS : CSC_SERVICES_PORTALS;
+  const filtered = source.filter((item) => {
+    const matchFilter = f === 'All' || f === 'PDF Forms' || item.category === f;
+    const matchSearch =
+      !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state">No CSC service or PDF form matched "${escapeHtml(state.cscSearch)}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((s) => {
+    const isPdf = f === 'PDF Forms';
+    const isTop = !isPdf && s.category === 'Trending Schemes';
+    const bm = { id: `${isPdf ? 'pdf' : 'csc'}-${s.rank}`, title: s.name, category: isPdf ? `PDF Form • ${s.category}` : `CSC • ${s.category}`, url: s.url };
+    return `
+      <article class="u-card ${isTop ? 'is-top10' : ''}">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="rank-badge ${isTop || isPdf ? 'top' : ''}">${isPdf ? 'PDF' : `#${s.rank}`}</span>
+            <span class="mini-tag accent-tag">${escapeHtml(s.category)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title">${escapeHtml(s.name)}</h3>
+        <p class="card-desc">${escapeHtml(s.desc)}</p>
+        <div class="card-footer">
+          <a class="card-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${isPdf ? 'Download Form PDF ↗' : 'Open Official Portal ↗'}</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderApps() {
+  const grid = $('#apps-grid');
+  if (!grid) return;
+  const f = state.appsFilter;
+  const q = state.appsSearch.trim().toLowerCase();
+
+  const filtered = PC_MAC_APPS.filter((a) => {
+    const matchFilter =
+      f === 'All' ||
+      a.category === f ||
+      (f === 'macOS' && /mac/i.test(a.os)) ||
+      (f === 'Windows' && /win/i.test(a.os)) ||
+      (f === 'Free' && /free/i.test(a.price));
+    const matchSearch =
+      !q ||
+      a.name.toLowerCase().includes(q) ||
+      a.desc.toLowerCase().includes(q) ||
+      a.category.toLowerCase().includes(q) ||
+      a.os.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state">No desktop apps matched "${escapeHtml(state.appsSearch)}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((a) => {
+    const bm = { id: `app-${a.rank}`, title: a.name, category: `${a.category} • ${a.os}`, url: a.url };
+    return `
+      <article class="u-card">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="rank-badge top">${escapeHtml(a.os)}</span>
+            <span class="mini-tag accent-tag">${escapeHtml(a.category)}</span>
+            <span class="mini-tag">${escapeHtml(a.price)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title">${escapeHtml(a.name)}</h3>
+        <p class="card-desc">${escapeHtml(a.desc)}</p>
+        <div class="card-footer">
+          <a class="card-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Official Download ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
 function renderAll() {
   renderGitHub();
   renderOTT();
@@ -778,6 +875,8 @@ function renderAll() {
   renderWorkflows();
   renderMods();
   renderIdeas();
+  renderCSC();
+  renderApps();
   updateBookmarkCount();
 }
 
@@ -887,6 +986,9 @@ function buildSearchIndex() {
   WORKFLOW_SITES.forEach((w) => all.push({ title: w.name, sub: `Workflows • ${w.category}`, url: w.url }));
   PC_AND_ANDROID_MODS.forEach((m) => all.push({ title: m.name, sub: `${m.platform} Mod #${m.rank} • ${m.category}`, url: m.url }));
   POWER_IDEAS_50.forEach((g) => all.push({ title: g.name, sub: `Idea #${g.rank} • ${g.category}`, url: g.url }));
+  CSC_SERVICES_PORTALS.forEach((s) => all.push({ title: s.name, sub: `CSC Service • ${s.category}`, url: s.url }));
+  OFFICIAL_PDF_FORMS.forEach((p) => all.push({ title: p.name, sub: `Official PDF Form • ${p.category}`, url: p.url }));
+  PC_MAC_APPS.forEach((a) => all.push({ title: a.name, sub: `${a.os} App • ${a.category} (${a.price})`, url: a.url }));
   CENTRAL_GOVT_PORTALS.forEach((g) => all.push({ title: g.name, sub: `India Central Govt • ${g.category}`, url: g.url }));
   INDIA_STATES_PORTALS.forEach((s) => all.push({ title: `${s.state} — ${s.portalName}`, sub: `${s.type} • ${s.schemes}`, url: s.url }));
   return all;
@@ -1063,6 +1165,17 @@ function initEvents() {
   bindFilterBar('#courses-filters', 'coursesFilter', renderCourses);
   bindFilterBar('#mods-filters', 'modsFilter', renderMods);
   bindFilterBar('#ideas-filters', 'ideasFilter', renderIdeas);
+  bindFilterBar('#csc-filters', 'cscFilter', renderCSC);
+  bindFilterBar('#apps-filters', 'appsFilter', renderApps);
+
+  $('#csc-search')?.addEventListener('input', (e) => {
+    state.cscSearch = e.target.value;
+    renderCSC();
+  });
+  $('#apps-search')?.addEventListener('input', (e) => {
+    state.appsSearch = e.target.value;
+    renderApps();
+  });
 
   $('#mods-search')?.addEventListener('input', (e) => {
     state.modsSearch = e.target.value;
