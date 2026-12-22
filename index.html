@@ -172,7 +172,10 @@
 
     <!-- Section Quick Jump Strip -->
     <div class="container section-jump-strip">
-      <a href="#github-radar" class="jump-chip">⚡ Daily GitHub</a>
+      <a href="#shortcuts-section" class="jump-chip">⚡ Shortcuts</a>
+      <a href="#github-radar" class="jump-chip">Daily GitHub</a>
+      <a href="#ids-section" class="jump-chip">🪪 All Govt IDs</a>
+      <a href="#downloads-section" class="jump-chip">📥 App Downloads</a>
       <a href="#market-section" class="jump-chip">📈 Live Crypto</a>
       <a href="#ott-section" class="jump-chip">🎬 OTT &amp; TV</a>
       <a href="#youtubers-section" class="jump-chip">▶️ Top 100 YT</a>
@@ -188,6 +191,25 @@
       <a href="#apps-section" class="jump-chip">💻 Win &amp; Mac Apps</a>
       <a href="#india-section" class="jump-chip">🇮🇳 India Schemes</a>
     </div>
+
+    <!-- SECTION 0: ONE-TAP DIRECT ACTION SHORTCUTS LAUNCHPAD -->
+    <section id="shortcuts-section" class="section container" style="padding-top:28px;">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ONE-TAP EXACT TASK LAUNCHPAD</span>
+          <h2 class="section-title">Direct <span class="accent">Action Shortcuts</span> (24 Instant Tasks)</h2>
+          <p class="section-subtitle">Main website kholne ki zarurat nahi — seedha usi exact kaam ka page kholo (e-Aadhaar, PAN Link, Form 6, Merge PDF, BG Remove, E-Challan &amp; more).</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="shortcuts-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 24 Shortcuts</button>
+        <button class="filter-pill" data-filter="Govt Direct" type="button">🏛️ Govt &amp; ID Direct (12)</button>
+        <button class="filter-pill" data-filter="Tool Direct" type="button">🛠️ Tool Direct (12)</button>
+      </div>
+
+      <div id="shortcuts-grid" class="card-grid card-grid-4"></div>
+    </section>
 
     <!-- SECTION 1: LIVE GITHUB RADAR -->
     <section id="github-radar" class="section container">
@@ -585,6 +607,43 @@
       </div>
 
       <div id="apps-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 16: ALL INDIA GOVERNMENT IDS HUB -->
+    <section id="ids-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">OFFICIAL IDENTITY PORTALS</span>
+          <h2 class="section-title">All India <span class="accent">Government IDs Hub</span> (18 IDs)</h2>
+          <p class="section-subtitle">Aadhaar, PAN, Voter, Passport, DL, RC, Ration, Ayushman, ABHA, APAAR Student ID, e-Shram, Udyam, Birth/Death, UDID &amp; DigiLocker.</p>
+        </div>
+        <div class="inline-search">
+          <input id="ids-search" type="search" placeholder="Search Govt ID (PAN, APAAR, DL...)" aria-label="Search Indian Government IDs" />
+        </div>
+      </div>
+
+      <div id="ids-grid" class="card-grid card-grid-3"></div>
+    </section>
+
+    <!-- SECTION 17: SAFE OFFICIAL APP DOWNLOAD HUBS (Phone, PC & Mac) -->
+    <section id="downloads-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">100% SAFE &amp; VERIFIED • NO CRACKS / MALWARE</span>
+          <h2 class="section-title">Safe App Download Hubs: <span class="accent">Android, PC &amp; Mac</span></h2>
+          <p class="section-subtitle">Clean official stores, bulk installers (Ninite/WinGet/Homebrew), open-source repos (F-Droid/GitHub) &amp; verified APK archives.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="downloads-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 24 Hubs</button>
+        <button class="filter-pill" data-filter="Windows PC" type="button">🪟 Windows PC</button>
+        <button class="filter-pill" data-filter="Android" type="button">📱 Android / Phone</button>
+        <button class="filter-pill" data-filter="macOS" type="button">🍎 macOS</button>
+        <button class="filter-pill" data-filter="Open Source" type="button">Open Source</button>
+      </div>
+
+      <div id="downloads-grid" class="card-grid card-grid-4"></div>
     </section>
   </main>
 

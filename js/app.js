@@ -18,6 +18,7 @@ import {
 } from './data.js';
 import { PC_AND_ANDROID_MODS, POWER_IDEAS_50 } from './mods-and-gems.js';
 import { CSC_SERVICES_PORTALS, OFFICIAL_PDF_FORMS, PC_MAC_APPS } from './csc-and-apps.js';
+import { APP_DOWNLOAD_HUBS, INDIA_GOVT_IDS, DIRECT_SHORTCUTS } from './ids-and-shortcuts.js';
 
 const STORAGE_KEYS = {
   bookmarks: 'hariom_universe_bookmarks_v1',
@@ -53,6 +54,9 @@ const state = {
   cscSearch: '',
   appsFilter: 'All',
   appsSearch: '',
+  shortcutsFilter: 'All',
+  idsSearch: '',
+  downloadsFilter: 'All',
   cryptoData: null,
   cryptoSource: 'Connecting...',
   bookmarks: loadBookmarks()
@@ -859,7 +863,97 @@ function renderApps() {
   }).join('');
 }
 
+function renderShortcuts() {
+  const grid = $('#shortcuts-grid');
+  if (!grid) return;
+  const f = state.shortcutsFilter;
+  const list = DIRECT_SHORTCUTS.filter((s) => f === 'All' || s.category === f);
+  grid.innerHTML = list.map((s) => {
+    const bm = { id: `sc-${s.label}`, title: s.label, category: `Shortcut • ${s.sub}`, url: s.url };
+    return `
+      <article class="u-card is-top10" style="padding:13px 15px;">
+        <div class="card-top" style="margin-bottom:6px;">
+          <div class="tag-row">
+            <span class="rank-badge top">${s.icon} ${escapeHtml(s.category)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title" style="font-size:0.98rem;">${escapeHtml(s.label)}</h3>
+        <div class="card-footer" style="margin-top:8px;">
+          <a class="card-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Open Direct ↗</a>
+          <span class="mini-tag">${escapeHtml(s.sub)}</span>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderGovtIDs() {
+  const grid = $('#ids-grid');
+  if (!grid) return;
+  const q = state.idsSearch.trim().toLowerCase();
+  const list = INDIA_GOVT_IDS.filter((idItem) =>
+    !q ||
+    idItem.name.toLowerCase().includes(q) ||
+    idItem.desc.toLowerCase().includes(q) ||
+    idItem.category.toLowerCase().includes(q)
+  );
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">No Govt ID matched "${escapeHtml(state.idsSearch)}".</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((g) => {
+    const bm = { id: `id-${g.rank}`, title: g.name, category: `Govt ID • ${g.category}`, url: g.url };
+    return `
+      <article class="u-card ${g.rank <= 6 ? 'is-top10' : ''}">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="rank-badge ${g.rank <= 6 ? 'top' : ''}">#${g.rank}</span>
+            <span class="mini-tag accent-tag">${escapeHtml(g.category)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title">${escapeHtml(g.name)}</h3>
+        <p class="card-desc">${escapeHtml(g.desc)}</p>
+        <div class="card-footer">
+          <a class="card-link" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">Apply / Manage ID ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderDownloads() {
+  const grid = $('#downloads-grid');
+  if (!grid) return;
+  const f = state.downloadsFilter;
+  const list = APP_DOWNLOAD_HUBS.filter((d) => {
+    if (f === 'All') return true;
+    if (f === 'Open Source') return /open source/i.test(d.category);
+    if (f === 'macOS') return /mac/i.test(d.platform);
+    if (f === 'Windows PC') return /win/i.test(d.platform);
+    return d.platform === f;
+  });
+  grid.innerHTML = list.map((d) => {
+    const bm = { id: `dl-${d.rank}`, title: d.name, category: `Download • ${d.platform}`, url: d.url };
+    return `
+      <article class="u-card">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="rank-badge top">${escapeHtml(d.platform)}</span>
+            <span class="mini-tag accent-tag">${escapeHtml(d.category)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title">${escapeHtml(d.name)}</h3>
+        <p class="card-desc">${escapeHtml(d.desc)}</p>
+        <div class="card-footer">
+          <a class="card-link" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">Open Safe Hub ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
 function renderAll() {
+  renderShortcuts();
   renderGitHub();
   renderOTT();
   renderYouTubers();
@@ -877,6 +971,8 @@ function renderAll() {
   renderIdeas();
   renderCSC();
   renderApps();
+  renderGovtIDs();
+  renderDownloads();
   updateBookmarkCount();
 }
 
@@ -989,6 +1085,9 @@ function buildSearchIndex() {
   CSC_SERVICES_PORTALS.forEach((s) => all.push({ title: s.name, sub: `CSC Service • ${s.category}`, url: s.url }));
   OFFICIAL_PDF_FORMS.forEach((p) => all.push({ title: p.name, sub: `Official PDF Form • ${p.category}`, url: p.url }));
   PC_MAC_APPS.forEach((a) => all.push({ title: a.name, sub: `${a.os} App • ${a.category} (${a.price})`, url: a.url }));
+  DIRECT_SHORTCUTS.forEach((s) => all.push({ title: s.label, sub: `Direct Shortcut • ${s.sub}`, url: s.url }));
+  INDIA_GOVT_IDS.forEach((g) => all.push({ title: g.name, sub: `Govt ID • ${g.category}`, url: g.url }));
+  APP_DOWNLOAD_HUBS.forEach((d) => all.push({ title: d.name, sub: `Safe Download • ${d.platform}`, url: d.url }));
   CENTRAL_GOVT_PORTALS.forEach((g) => all.push({ title: g.name, sub: `India Central Govt • ${g.category}`, url: g.url }));
   INDIA_STATES_PORTALS.forEach((s) => all.push({ title: `${s.state} — ${s.portalName}`, sub: `${s.type} • ${s.schemes}`, url: s.url }));
   return all;
@@ -1167,6 +1266,13 @@ function initEvents() {
   bindFilterBar('#ideas-filters', 'ideasFilter', renderIdeas);
   bindFilterBar('#csc-filters', 'cscFilter', renderCSC);
   bindFilterBar('#apps-filters', 'appsFilter', renderApps);
+  bindFilterBar('#shortcuts-filters', 'shortcutsFilter', renderShortcuts);
+  bindFilterBar('#downloads-filters', 'downloadsFilter', renderDownloads);
+
+  $('#ids-search')?.addEventListener('input', (e) => {
+    state.idsSearch = e.target.value;
+    renderGovtIDs();
+  });
 
   $('#csc-search')?.addEventListener('input', (e) => {
     state.cscSearch = e.target.value;
