@@ -332,7 +332,7 @@ export const INDIA_STATES_PORTALS = [
   { state: "Himachal Pradesh", type: "State", region: "North", portalName: "eDistrict Himachal", schemes: "HimCare, Bonafide, Certificates, Pension & Welfare", url: "https://edistrict.hp.gov.in", secondaryUrl: "https://himachal.nic.in" },
   { state: "Uttarakhand", type: "State", region: "North", portalName: "Apuni Sarkar UK", schemes: "e-Services, Certificates, Mahalaxmi & Employment", url: "https://eservices.uk.gov.in", secondaryUrl: "https://uk.gov.in" },
   { state: "Punjab", type: "State", region: "North", portalName: "Sewa Kendra / Punjab Govt", schemes: "Atta-Dal, Shagun Scheme, Residence & Caste Certificates", url: "https://connect.punjab.gov.in", secondaryUrl: "https://punjab.gov.in" },
-  { state: "Haryana", type: "State", region: "North", portalName: "Saral Haryana", schemes: "Parivar Pehchan Patra, Chirayu, Ration & Pension Forms", url: "https://saralharyana.gov.in", secondaryUrl: "https://haryana.gov.in" },
+  { state: "Haryana", type: "State", region: "North", portalName: "Saral Haryana • HSSC • HPSC", schemes: "PPP, Chirayu, Jobs, Admit Card, Results (Sarkari Network, HSSC, Saral)", url: "https://hssc.gov.in", secondaryUrl: "https://saralharyana.gov.in" },
   { state: "Rajasthan", type: "State", region: "North", portalName: "SSO Rajasthan / eMitra", schemes: "Jan Aadhaar, Palanhar, Scholarships & Citizen Forms", url: "https://sso.rajasthan.gov.in", secondaryUrl: "https://emitra.rajasthan.gov.in" },
 
   // Central (2 states)

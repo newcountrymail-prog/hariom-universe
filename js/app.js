@@ -18,7 +18,7 @@ import {
 } from './data.js';
 import { PC_AND_ANDROID_MODS, POWER_IDEAS_50 } from './mods-and-gems.js';
 import { CSC_SERVICES_PORTALS, OFFICIAL_PDF_FORMS, PC_MAC_APPS } from './csc-and-apps.js';
-import { APP_DOWNLOAD_HUBS, INDIA_GOVT_IDS, DIRECT_SHORTCUTS } from './ids-and-shortcuts.js';
+import { APP_DOWNLOAD_HUBS, INDIA_GOVT_IDS, DIRECT_SHORTCUTS, SARKARI_JOB_PORTALS, SAFETY_ALTERNATIVES } from './ids-and-shortcuts.js';
 
 const STORAGE_KEYS = {
   bookmarks: 'hariom_universe_bookmarks_v1',
@@ -57,6 +57,8 @@ const state = {
   shortcutsFilter: 'All',
   idsSearch: '',
   downloadsFilter: 'All',
+  jobsFilter: 'All',
+  jobsSearch: '',
   cryptoData: null,
   cryptoSource: 'Connecting...',
   bookmarks: loadBookmarks()
@@ -952,6 +954,74 @@ function renderDownloads() {
   }).join('');
 }
 
+function renderJobs() {
+  const grid = $('#jobs-grid');
+  if (!grid) return;
+  const f = state.jobsFilter;
+  const q = state.jobsSearch.trim().toLowerCase();
+
+  const list = SARKARI_JOB_PORTALS.filter((j) => {
+    const matchFilter =
+      f === 'All' ||
+      j.category === f ||
+      (f === 'Haryana' && /haryana/i.test(j.region));
+    const matchSearch =
+      !q ||
+      j.name.toLowerCase().includes(q) ||
+      j.desc.toLowerCase().includes(q) ||
+      j.region.toLowerCase().includes(q) ||
+      j.category.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">No exam/job portal matched "${escapeHtml(state.jobsSearch)}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((j) => {
+    const isTop = j.rank <= 5 || /haryana/i.test(j.region);
+    const bm = { id: `job-${j.rank}`, title: j.name, category: `Jobs • ${j.region}`, url: j.url };
+    return `
+      <article class="u-card ${isTop ? 'is-top10' : ''}">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="rank-badge ${isTop ? 'top' : ''}">#${j.rank}</span>
+            <span class="mini-tag accent-tag">${escapeHtml(j.region)}</span>
+            <span class="mini-tag">${escapeHtml(j.category)}</span>
+          </div>
+          ${starButton(bm)}
+        </div>
+        <h3 class="card-title">${escapeHtml(j.name)}</h3>
+        <p class="card-desc">${escapeHtml(j.desc)}</p>
+        <div class="card-footer">
+          <a class="card-link" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">Check Forms / Results ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderSafetyAlternatives() {
+  const grid = $('#safety-grid');
+  if (!grid) return;
+  grid.innerHTML = SAFETY_ALTERNATIVES.map((s) => `
+    <article class="u-card">
+      <div class="card-top">
+        <div class="tag-row">
+          <span class="rank-badge top">✅ FREE &amp; SAFE</span>
+          <span class="mini-tag">${escapeHtml(s.platform)}</span>
+        </div>
+      </div>
+      <div class="mini-tag" style="margin-bottom:8px;width:fit-content;">Instead of: ${escapeHtml(s.paidApp)}</div>
+      <h3 class="card-title">${escapeHtml(s.freeAlt)}</h3>
+      <p class="card-desc">${escapeHtml(s.desc)}</p>
+      <div class="card-footer">
+        <a class="card-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Open Safe Free Option ↗</a>
+      </div>
+    </article>
+  `).join('');
+}
+
 function renderAll() {
   renderShortcuts();
   renderGitHub();
@@ -973,6 +1043,8 @@ function renderAll() {
   renderApps();
   renderGovtIDs();
   renderDownloads();
+  renderJobs();
+  renderSafetyAlternatives();
   updateBookmarkCount();
 }
 
@@ -1088,6 +1160,8 @@ function buildSearchIndex() {
   DIRECT_SHORTCUTS.forEach((s) => all.push({ title: s.label, sub: `Direct Shortcut • ${s.sub}`, url: s.url }));
   INDIA_GOVT_IDS.forEach((g) => all.push({ title: g.name, sub: `Govt ID • ${g.category}`, url: g.url }));
   APP_DOWNLOAD_HUBS.forEach((d) => all.push({ title: d.name, sub: `Safe Download • ${d.platform}`, url: d.url }));
+  SARKARI_JOB_PORTALS.forEach((j) => all.push({ title: j.name, sub: `Sarkari Job/Exam • ${j.region}`, url: j.url }));
+  SAFETY_ALTERNATIVES.forEach((s) => all.push({ title: s.freeAlt, sub: `Safe Free Alt for ${s.paidApp}`, url: s.url }));
   CENTRAL_GOVT_PORTALS.forEach((g) => all.push({ title: g.name, sub: `India Central Govt • ${g.category}`, url: g.url }));
   INDIA_STATES_PORTALS.forEach((s) => all.push({ title: `${s.state} — ${s.portalName}`, sub: `${s.type} • ${s.schemes}`, url: s.url }));
   return all;
@@ -1268,6 +1342,12 @@ function initEvents() {
   bindFilterBar('#apps-filters', 'appsFilter', renderApps);
   bindFilterBar('#shortcuts-filters', 'shortcutsFilter', renderShortcuts);
   bindFilterBar('#downloads-filters', 'downloadsFilter', renderDownloads);
+  bindFilterBar('#jobs-filters', 'jobsFilter', renderJobs);
+
+  $('#jobs-search')?.addEventListener('input', (e) => {
+    state.jobsSearch = e.target.value;
+    renderJobs();
+  });
 
   $('#ids-search')?.addEventListener('input', (e) => {
     state.idsSearch = e.target.value;

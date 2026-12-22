@@ -83,3 +83,35 @@ export const DIRECT_SHORTCUTS = [
   { category: "Tool Direct", icon: "🛡️", label: "Scan APK / Link", sub: "VirusTotal Direct", url: "https://www.virustotal.com/gui/home/upload" },
   { category: "Tool Direct", icon: "💻", label: "Bulk Install PC Apps", sub: "Ninite Direct", url: "https://ninite.com" }
 ];
+
+// GOVT JOBS, LATEST FORMS, ADMIT CARD, RESULT & ANSWER KEY PORTALS (All-India & State)
+export const SARKARI_JOB_PORTALS = [
+  { rank: 1, category: "Job Updates", region: "All India", name: "Sarkari Result", desc: "India's most visited portal for latest govt forms, admit cards, results & answer keys.", url: "https://www.sarkariresult.com" },
+  { rank: 2, category: "Job Updates", region: "Haryana & India", name: "Sarkari Network", desc: "Popular hub for Haryana (CET/HSSC/HKRN), Delhi & All-India govt jobs, admit cards & notices.", url: "https://sarkarinetwork.com" },
+  { rank: 3, category: "Official Govt", region: "All India", name: "Employment News (Govt of India)", desc: "Official Ministry of I&B weekly journal for central government job vacancies.", url: "https://employmentnews.gov.in" },
+  { rank: 4, category: "Official Govt", region: "All India", name: "NCS (National Career Service)", desc: "Official Govt of India job portal for private & govt vacancies and skill fairs.", url: "https://www.ncs.gov.in" },
+  { rank: 5, category: "Job Updates", region: "All India", name: "FreeJobAlert", desc: "Fast alerts for SSC, Banking, Railway, Defence, Police & state recruitment forms.", url: "https://www.freejobalert.com" },
+  { rank: 6, category: "Official Exam", region: "All India", name: "SSC (Staff Selection Commission)", desc: "Official CGL, CHSL, MTS, GD Constable forms, admit cards & final results.", url: "https://ssc.gov.in" },
+  { rank: 7, category: "Official Exam", region: "All India", name: "UPSC Official Portal", desc: "Official Civil Services (IAS/IPS), NDA, CDS & CAPF exams, notifications & results.", url: "https://upsc.gov.in" },
+  { rank: 8, category: "Official Exam", region: "All India", name: "NTA (Exams & Admit Cards)", desc: "Official portal for JEE, NEET, CUET, UGC-NET forms, city slips & scorecards.", url: "https://nta.ac.in" },
+  { rank: 9, category: "Official Exam", region: "All India", name: "IBPS (Banking Exams)", desc: "Official PO, Clerk, RRB & SO banking recruitment forms & call letters.", url: "https://www.ibps.in" },
+  { rank: 10, category: "Official Exam", region: "All India", name: "Railway RRB Apply", desc: "Official Indian Railways recruitment portal for NTPC, Group D, ALP & JE.", url: "https://www.rrbapply.gov.in" },
+  { rank: 11, category: "State Board", region: "Haryana", name: "HSSC (Haryana Staff Selection)", desc: "Official Haryana CET, Group C/D, Police & state recruitment notices/results.", url: "https://hssc.gov.in" },
+  { rank: 12, category: "State Board", region: "Haryana", name: "HPSC (Haryana PSC)", desc: "Official Haryana Civil Services (HCS), PGT & officer recruitment portal.", url: "https://hpsc.gov.in" },
+  { rank: 13, category: "State Board", region: "Haryana", name: "HKRN (Haryana Kaushal Rozgar)", desc: "Official Haryana contractual job registration, scorecard & offer letters.", url: "https://hkrnl.itiharyana.gov.in" },
+  { rank: 14, category: "State Board", region: "UP", name: "UPPSC & UPSSSC", desc: "Official Uttar Pradesh PCS, RO/ARO, PET & state exam notifications.", url: "https://upsssc.gov.in" },
+  { rank: 15, category: "State Board", region: "Bihar", name: "BPSC (Bihar PSC)", desc: "Official Bihar Civil Services, TRE teacher & govt exam results/admit cards.", url: "https://www.bpsc.bih.nic.in" },
+  { rank: 16, category: "State Board", region: "Rajasthan", name: "RPSC & RSSB Rajasthan", desc: "Official Rajasthan administrative & staff selection recruitment portal.", url: "https://rpsc.rajasthan.gov.in" }
+];
+
+// SAFETY AWARENESS: 100% FREE & LEGAL ALTERNATIVES TO PAID/CRACKED APPS
+export const SAFETY_ALTERNATIVES = [
+  { paidApp: "Adobe Photoshop", freeAlt: "Photopea / GIMP", platform: "Web / Win / Mac", desc: "Full layers, masks, PSD editing & retouching — 100% free & virus-free.", url: "https://www.photopea.com" },
+  { paidApp: "Adobe Premiere Pro", freeAlt: "DaVinci Resolve", platform: "Win / Mac", desc: "Hollywood-grade editing, color grading & VFX with a rock-solid free edition.", url: "https://www.blackmagicdesign.com/products/davinciresolve" },
+  { paidApp: "Microsoft Office", freeAlt: "LibreOffice", platform: "Win / Mac", desc: "Open-source Word, Excel & PowerPoint replacement with zero crack risk.", url: "https://www.libreoffice.org" },
+  { paidApp: "WinRAR (Nagware)", freeAlt: "7-Zip", platform: "Windows", desc: "Faster, higher compression & 100% free open-source ZIP/RAR/7z extractor.", url: "https://www.7-zip.org" },
+  { paidApp: "Adobe Illustrator", freeAlt: "Inkscape", platform: "Win / Mac", desc: "Free open-source vector editor for logos, posters & clean SVG graphics.", url: "https://inkscape.org" },
+  { paidApp: "FL Studio / Paid DAW", freeAlt: "Audacity / BandLab", platform: "Win / Mac / Web", desc: "Record voice, edit podcasts & make beats safely with zero malware.", url: "https://www.bandlab.com" },
+  { paidApp: "Cinema 4D / Maya", freeAlt: "Blender", platform: "Win / Mac", desc: "Complete industry-trusted 3D modeling, animation & VFX suite for free.", url: "https://www.blender.org" },
+  { paidApp: "Risky Unverified APKs", freeAlt: "F-Droid + VirusTotal", platform: "Android", desc: "Use verified open-source apps and scan every file before installing.", url: "https://www.virustotal.com" }
+];
