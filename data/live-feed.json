@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-21T15:30:00Z",
+  "source": "initial-snapshot",
+  "topAllTime": [
+    { "name": "freeCodeCamp/freeCodeCamp", "stars": 410000, "language": "TypeScript", "desc": "freeCodeCamp.org's open-source codebase and curriculum.", "url": "https://github.com/freeCodeCamp/freeCodeCamp" },
+    { "name": "codecrafters-io/build-your-own-x", "stars": 350000, "language": "Markdown", "desc": "Master programming by recreating your favorite technologies from scratch.", "url": "https://github.com/codecrafters-io/build-your-own-x" },
+    { "name": "EbookFoundation/free-programming-books", "stars": 348000, "language": "Markdown", "desc": "Freely available programming books in dozens of languages.", "url": "https://github.com/EbookFoundation/free-programming-books" },
+    { "name": "sindresorhus/awesome", "stars": 345000, "language": "Awesome", "desc": "Awesome lists about all kinds of interesting topics.", "url": "https://github.com/sindresorhus/awesome" },
+    { "name": "public-apis/public-apis", "stars": 330000, "language": "Python", "desc": "A collective list of free APIs for use in software and web development.", "url": "https://github.com/public-apis/public-apis" },
+    { "name": "jwasham/coding-interview-university", "stars": 312000, "language": "Markdown", "desc": "A complete computer science study plan to become a software engineer.", "url": "https://github.com/jwasham/coding-interview-university" },
+    { "name": "kamranahmedse/developer-roadmap", "stars": 310000, "language": "TypeScript", "desc": "Interactive roadmaps, guides and educational content for developers.", "url": "https://github.com/kamranahmedse/developer-roadmap" },
+    { "name": "donnemartin/system-design-primer", "stars": 285000, "language": "Python", "desc": "Learn how to design large-scale systems.", "url": "https://github.com/donnemartin/system-design-primer" },
+    { "name": "vinta/awesome-python", "stars": 235000, "language": "Python", "desc": "Curated list of awesome Python frameworks and libraries.", "url": "https://github.com/vinta/awesome-python" },
+    { "name": "facebook/react", "stars": 232000, "language": "JavaScript", "desc": "The library for web and native user interfaces.", "url": "https://github.com/facebook/react" }
+  ],
+  "trending": [
+    { "name": "ollama/ollama", "stars": 128000, "language": "Go", "desc": "Get up and running with Llama, DeepSeek, Gemma & local LLMs.", "url": "https://github.com/ollama/ollama" },
+    { "name": "deepseek-ai/DeepSeek-R1", "stars": 85000, "language": "Python", "desc": "Open-weight reasoning model pushing the frontier of AI.", "url": "https://github.com/deepseek-ai/DeepSeek-R1" },
+    { "name": "shadcn-ui/ui", "stars": 82000, "language": "TypeScript", "desc": "Accessible UI components built with Radix and Tailwind.", "url": "https://github.com/shadcn-ui/ui" },
+    { "name": "open-webui/open-webui", "stars": 78000, "language": "Svelte", "desc": "Self-hosted AI interface for Ollama & OpenAI APIs.", "url": "https://github.com/open-webui/open-webui" },
+    { "name": "n8n-io/n8n", "stars": 72000, "language": "TypeScript", "desc": "Workflow automation platform with native AI capabilities.", "url": "https://github.com/n8n-io/n8n" },
+    { "name": "comfyanonymous/ComfyUI", "stars": 71000, "language": "Python", "desc": "Modular diffusion model GUI for AI image & video workflows.", "url": "https://github.com/comfyanonymous/ComfyUI" },
+    { "name": "microsoft/markitdown", "stars": 46000, "language": "Python", "desc": "Python tool for converting files and office docs to Markdown.", "url": "https://github.com/microsoft/markitdown" },
+    { "name": "browser-use/browser-use", "stars": 42000, "language": "Python", "desc": "Make websites accessible for AI agents with automated control.", "url": "https://github.com/browser-use/browser-use" }
+  ]
+}

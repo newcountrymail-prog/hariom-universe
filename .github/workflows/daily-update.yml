@@ -1,0 +1,33 @@
+name: Daily Live Feed Update
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs daily at 00:00 UTC (05:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-live-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Refresh GitHub live snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-daily.mjs
+
+      - name: Commit & push updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-feed.json
+          git diff --cached --quiet || (git commit -m "chore: daily live feed update" && git push)

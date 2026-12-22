@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HARIOM UNIVERSE — Ultimate Live Interactive Hub</title>
+  <meta name="description" content="Curated by Hariom (@Hariom_sensei_official): OTT Platforms, TV Channels, Top 100 YouTubers, Top 20 AI Tools, Live GitHub Trending & All-Time Stars, Free Tools, Viral AI Photo/Video/Motion Prompts & All 36 India State/UT Govt Portals." />
+  <meta name="theme-color" content="#e11d48" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/hariom.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient interactive canvas background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand" aria-label="Hariom Universe Home">
+        <img src="assets/hariom.jpg" alt="Hariom" class="brand-avatar" />
+        <div class="brand-text">
+          <span class="brand-title">HARIOM<span class="accent">.</span>UNIVERSE</span>
+          <span class="brand-sub"><span class="live-dot"></span> LIVE DAILY RADAR</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Sections">
+        <a href="#github-radar">GitHub</a>
+        <a href="#ott-section">OTT</a>
+        <a href="#youtubers-section">YT 100</a>
+        <a href="#ai-section">AI 20</a>
+        <a href="#mods-section">Mods 50</a>
+        <a href="#ideas-section">Ideas 50</a>
+        <a href="#tools-section">Tools</a>
+        <a href="#prompts-section">Prompts</a>
+        <a href="#india-section">India</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="open-search-btn" class="icon-pill" type="button" title="Search everything (Ctrl+K)">
+          <span class="ico">⌘</span>
+          <span class="hide-mobile">Search</span>
+        </button>
+        <button id="theme-cycle-btn" class="icon-btn" type="button" title="Switch Theme" aria-label="Switch Theme">
+          🎨
+        </button>
+        <button id="open-bookmarks-btn" class="icon-btn bookmark-btn" type="button" title="Saved Bookmarks" aria-label="Open Bookmarks">
+          ★ <span id="bookmark-count" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (Owner Photo prominently at the top) -->
+    <section id="hero" class="hero container">
+      <div class="hero-grid">
+        <!-- Owner Visual Showcase Card (shown first on mobile via order) -->
+        <div class="hero-portrait-wrap">
+          <div class="portrait-card tilt-card" id="owner-card">
+            <div class="portrait-ring"></div>
+            <img src="assets/hariom.jpg" alt="Hariom — Owner of Hariom Universe" class="portrait-img" />
+            <div class="portrait-overlay">
+              <div class="portrait-badge-row">
+                <span class="chip chip-accent">FOUNDER & OWNER</span>
+                <span class="chip chip-dark">BOLD EDITION</span>
+              </div>
+              <h2 class="portrait-name">HARIOM</h2>
+              <a href="https://www.instagram.com/Hariom_sensei_official/" target="_blank" rel="noopener noreferrer" class="insta-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                <span>@Hariom_sensei_official</span>
+              </a>
+            </div>
+          </div>
+          <div class="floating-stat float-1">
+            <span class="mono-sm">IST LIVE CLOCK</span>
+            <strong id="live-clock">--:--:--</strong>
+          </div>
+          <div class="floating-stat float-2">
+            <span class="mono-sm">DAILY SYNC</span>
+            <strong id="hero-sync-status">READY</strong>
+          </div>
+        </div>
+
+        <!-- Hero Text & Global Quick Command Bar -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>AUTO-UPDATING • GITHUB POWERED • MOBILE FIRST</span>
+          </div>
+          <h1 class="hero-title">
+            EVERYTHING<br />
+            <span class="gradient-text">BOLD &amp; LIVE</span><br />
+            IN ONE UNIVERSE.
+          </h1>
+          <p class="hero-desc">
+            India &amp; the world's sharpest interactive command hub — built for <strong>Hariom</strong>. Explore
+            OTT platforms, Live TV, <strong>Top 100 YouTubers</strong>, <strong>Top 20 AI</strong>, live daily
+            <strong>GitHub #1 repos</strong>, free PDF/design tools, viral AI photo/video/motion control prompts,
+            and official forms &amp; schemes for <strong>all 28 States + 8 UTs of India</strong>.
+          </p>
+
+          <!-- Global Instant Search Trigger -->
+          <div class="hero-search" id="hero-search-trigger" role="button" tabindex="0" aria-label="Search across all sections">
+            <span class="search-icon">🔍</span>
+            <span class="search-placeholder">Search YouTubers, AI, GitHub, iLovePDF, States, Prompts...</span>
+            <kbd>Ctrl K</kbd>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#github-radar" class="btn btn-primary">⚡ Live GitHub Radar</a>
+            <a href="#india-section" class="btn btn-ghost">🇮🇳 All 36 India Portals</a>
+            <a href="https://www.instagram.com/Hariom_sensei_official/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Follow @Hariom_sensei_official
+            </a>
+          </div>
+
+          <!-- Animated Counters Grid -->
+          <div class="hero-stats">
+            <div class="stat-box"><span class="stat-num" data-target="100">0</span><span class="stat-label">Top YouTubers</span></div>
+            <div class="stat-box"><span class="stat-num" data-target="20">0</span><span class="stat-label">Top AI Tools</span></div>
+            <div class="stat-box"><span class="stat-num" data-target="36">0</span><span class="stat-label">States &amp; UTs</span></div>
+            <div class="stat-box"><span class="stat-num" data-target="24">0</span><span class="stat-label">Free Pro Tools</span></div>
+            <div class="stat-box"><span class="stat-num" data-target="38">0</span><span class="stat-label">OTT &amp; Channels</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Live Ticker -->
+    <div class="ticker-bar" aria-label="Live Highlights">
+      <div class="ticker-track">
+        <span>🔥 <strong>#1 YOUTUBER:</strong> MrBeast (370M+)</span>
+        <span>•</span>
+        <span>🤖 <strong>#1 AI:</strong> ChatGPT</span>
+        <span>•</span>
+        <span>🎬 <strong>#1 OTT:</strong> Netflix</span>
+        <span>•</span>
+        <span>📄 <strong>#1 FREE PDF TOOL:</strong> iLovePDF</span>
+        <span>•</span>
+        <span>🎥 <strong>#1 MOTION AI:</strong> Kling AI</span>
+        <span>•</span>
+        <span>⭐ <strong>GITHUB #1:</strong> freeCodeCamp / Live Sync</span>
+        <span>•</span>
+        <span>🇮🇳 <strong>SCHEMES:</strong> All 28 States + 8 UTs</span>
+        <span>•</span>
+        <span>📸 <strong>OWNER:</strong> Hariom (@Hariom_sensei_official)</span>
+        <span>•</span>
+        <span>🔥 <strong>#1 YOUTUBER:</strong> MrBeast (370M+)</span>
+        <span>•</span>
+        <span>🤖 <strong>#1 AI:</strong> ChatGPT</span>
+        <span>•</span>
+        <span>🎬 <strong>#1 OTT:</strong> Netflix</span>
+        <span>•</span>
+        <span>📄 <strong>#1 FREE PDF TOOL:</strong> iLovePDF</span>
+        <span>•</span>
+        <span>🎥 <strong>#1 MOTION AI:</strong> Kling AI</span>
+        <span>•</span>
+        <span>⭐ <strong>GITHUB #1:</strong> freeCodeCamp / Live Sync</span>
+        <span>•</span>
+        <span>🇮🇳 <strong>SCHEMES:</strong> All 28 States + 8 UTs</span>
+        <span>•</span>
+        <span>📸 <strong>OWNER:</strong> Hariom (@Hariom_sensei_official)</span>
+      </div>
+    </div>
+
+    <!-- Section Quick Jump Strip -->
+    <div class="container section-jump-strip">
+      <a href="#github-radar" class="jump-chip">⚡ Daily GitHub</a>
+      <a href="#market-section" class="jump-chip">📈 Live Crypto</a>
+      <a href="#ott-section" class="jump-chip">🎬 OTT &amp; TV</a>
+      <a href="#youtubers-section" class="jump-chip">▶️ Top 100 YT</a>
+      <a href="#ai-section" class="jump-chip">🤖 Top 20 AI</a>
+      <a href="#tools-section" class="jump-chip">🛠️ Free Tools</a>
+      <a href="#coding-section" class="jump-chip">💻 Coding</a>
+      <a href="#courses-section" class="jump-chip">🎓 Free Courses</a>
+      <a href="#prompts-section" class="jump-chip">✨ Viral Prompts</a>
+      <a href="#workflows-section" class="jump-chip">🎬 Workflows</a>
+      <a href="#mods-section" class="jump-chip">🧩 Mods 50</a>
+      <a href="#ideas-section" class="jump-chip">💎 Ideas 50</a>
+      <a href="#india-section" class="jump-chip">🇮🇳 India Schemes</a>
+    </div>
+
+    <!-- SECTION 1: LIVE GITHUB RADAR -->
+    <section id="github-radar" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">DAILY LIVE AUTO-UPDATE</span>
+          <h2 class="section-title">GitHub Radar: <span class="accent">Daily #1 &amp; All-Time Legends</span></h2>
+          <p class="section-subtitle">
+            Pulls live data from GitHub API + daily automated snapshot via GitHub Actions.
+            <span id="github-source-badge" class="source-pill">Loading...</span>
+          </p>
+        </div>
+        <div class="head-controls">
+          <button id="refresh-github-btn" class="btn btn-sm btn-outline" type="button">↻ Refresh Live</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="github-tabs">
+        <button class="filter-pill active" data-gh-tab="trending" type="button">🔥 Daily / Trending #1</button>
+        <button class="filter-pill" data-gh-tab="alltime" type="button">👑 All-Time Most Starred</button>
+      </div>
+
+      <div id="github-grid" class="card-grid card-grid-3"></div>
+    </section>
+
+    <!-- SECTION 2: OTT PLATFORMS & TV CHANNELS -->
+    <section id="ott-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">STREAMING &amp; LIVE BROADCAST</span>
+          <h2 class="section-title">All OTT Platforms &amp; <span class="accent">Live TV Channels</span></h2>
+          <p class="section-subtitle">Top 10 marked clearly. Filter by India, Global, Free, Anime, Regional, or Live Channels.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="ott-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10 OTT</button>
+        <button class="filter-pill" data-filter="India" type="button">India</button>
+        <button class="filter-pill" data-filter="Global" type="button">Global</button>
+        <button class="filter-pill" data-filter="Free" type="button">Free</button>
+        <button class="filter-pill" data-filter="Anime" type="button">Anime</button>
+        <button class="filter-pill" data-filter="Regional" type="button">Regional</button>
+        <button class="filter-pill" data-filter="Channels" type="button">📺 Live TV Channels</button>
+      </div>
+
+      <div id="ott-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 3: TOP 100 YOUTUBERS -->
+    <section id="youtubers-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">GLOBAL &amp; INDIAN CREATORS</span>
+          <h2 class="section-title">Top <span class="accent">100 YouTubers</span> Hall of Fame</h2>
+          <p class="section-subtitle">Ranks #1 to #100 with Top 10 crowned. Search by name or filter by region &amp; niche.</p>
+        </div>
+        <div class="inline-search">
+          <input id="yt-search" type="search" placeholder="Search 100 YouTubers..." aria-label="Search YouTubers" />
+        </div>
+      </div>
+
+      <div class="filter-bar" id="yt-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 100</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">👑 Top 10</button>
+        <button class="filter-pill" data-filter="India" type="button">🇮🇳 India</button>
+        <button class="filter-pill" data-filter="Global" type="button">🌍 Global</button>
+        <button class="filter-pill" data-filter="Gaming" type="button">Gaming</button>
+        <button class="filter-pill" data-filter="Tech" type="button">Tech</button>
+        <button class="filter-pill" data-filter="Music" type="button">Music</button>
+        <button class="filter-pill" data-filter="Comedy" type="button">Comedy</button>
+        <button class="filter-pill" data-filter="Education" type="button">Education</button>
+        <button class="filter-pill" data-filter="Entertainment" type="button">Entertainment</button>
+      </div>
+
+      <div id="yt-grid" class="card-grid card-grid-4"></div>
+      <div class="center-action">
+        <button id="yt-toggle-btn" class="btn btn-outline" type="button">Show All 100 YouTubers</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOP 20 AI PLATFORMS -->
+    <section id="ai-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">NEXT-GEN INTELLIGENCE</span>
+          <h2 class="section-title">Top <span class="accent">20 AI Platforms</span></h2>
+          <p class="section-subtitle">LLMs, AI video generators, motion control, voice, music &amp; coding agents — Top 10 highlighted.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="ai-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 20</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10 AI</button>
+        <button class="filter-pill" data-filter="LLM" type="button">LLM &amp; Chat</button>
+        <button class="filter-pill" data-filter="Video" type="button">AI Video &amp; Motion</button>
+        <button class="filter-pill" data-filter="Image" type="button">AI Image &amp; Design</button>
+        <button class="filter-pill" data-filter="Coding" type="button">AI Coding</button>
+        <button class="filter-pill" data-filter="Audio" type="button">Voice &amp; Music</button>
+        <button class="filter-pill" data-filter="Free" type="button">Free Available</button>
+      </div>
+
+      <div id="ai-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 5: TOP FREE REAL WORKING TOOLS -->
+    <section id="tools-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ZERO INSTALL • WORKS IN BROWSER</span>
+          <h2 class="section-title">Top Free <span class="accent">Real Working Tools</span></h2>
+          <p class="section-subtitle">iLovePDF, Smallpdf, Sejda, BigPDF, Photopea, TinyWow, Remove.bg, Excalidraw &amp; more.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="tools-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 24</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10</button>
+        <button class="filter-pill" data-filter="PDF" type="button">PDF Tools</button>
+        <button class="filter-pill" data-filter="Image" type="button">Image</button>
+        <button class="filter-pill" data-filter="Design" type="button">Design</button>
+        <button class="filter-pill" data-filter="Video" type="button">Video / Media</button>
+        <button class="filter-pill" data-filter="Dev" type="button">Developer</button>
+        <button class="filter-pill" data-filter="Utility" type="button">Utility</button>
+      </div>
+
+      <div id="tools-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 6: VIRAL AI PHOTO / VIDEO / MOTION CONTROL PROMPTS HUB -->
+    <section id="prompts-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CREATOR VIRAL LAB</span>
+          <h2 class="section-title">AI Photo, Video &amp; <span class="accent">Motion Control Prompts</span></h2>
+          <p class="section-subtitle">Top 10 viral prompt sites + ready-to-copy trending prompts with one-tap copy.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="prompt-site-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 16 Sites</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10</button>
+        <button class="filter-pill" data-filter="Photo" type="button">AI Photo</button>
+        <button class="filter-pill" data-filter="Motion" type="button">Motion Control Video</button>
+        <button class="filter-pill" data-filter="Video" type="button">AI Video</button>
+        <button class="filter-pill" data-filter="Anime" type="button">Anime &amp; 3D</button>
+      </div>
+
+      <div id="prompt-sites-grid" class="card-grid card-grid-4"></div>
+
+      <!-- Copy-Ready Prompt Vault -->
+      <div class="vault-header">
+        <h3>⚡ Viral Copy-Ready Prompt Vault</h3>
+        <div class="filter-bar" id="vault-filters">
+          <button class="filter-pill active" data-filter="All" type="button">All</button>
+          <button class="filter-pill" data-filter="AI Photo" type="button">AI Photo</button>
+          <button class="filter-pill" data-filter="AI Video" type="button">AI Video</button>
+          <button class="filter-pill" data-filter="Motion Control Video" type="button">Motion Control</button>
+          <button class="filter-pill" data-filter="Anime & 3D" type="button">Anime &amp; 3D</button>
+        </div>
+      </div>
+      <div id="prompt-vault-grid" class="card-grid card-grid-2"></div>
+    </section>
+
+    <!-- SECTION 7: ALL INDIA STATES & UTS FORMS & SCHEMES -->
+    <section id="india-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">OFFICIAL CITIZEN GATEWAY</span>
+          <h2 class="section-title">India: <span class="accent">All 28 States + 8 UTs</span> Schemes &amp; Forms</h2>
+          <p class="section-subtitle">Separate official portals for every Indian State &amp; Union Territory, plus top Central Govt services.</p>
+        </div>
+        <div class="inline-search">
+          <input id="state-search" type="search" placeholder="Search state, UT or scheme..." aria-label="Search Indian state or scheme" />
+        </div>
+      </div>
+
+      <div class="filter-bar" id="india-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 36 States &amp; UTs</button>
+        <button class="filter-pill" data-filter="Central" type="button">🏛️ Central Govt Portals</button>
+        <button class="filter-pill" data-filter="North" type="button">North</button>
+        <button class="filter-pill" data-filter="South" type="button">South</button>
+        <button class="filter-pill" data-filter="East" type="button">East</button>
+        <button class="filter-pill" data-filter="West" type="button">West</button>
+        <button class="filter-pill" data-filter="CentralRegion" type="button">Central India</button>
+        <button class="filter-pill" data-filter="North-East" type="button">North-East</button>
+        <button class="filter-pill" data-filter="UT" type="button">Union Territories</button>
+      </div>
+
+      <div id="india-grid" class="card-grid card-grid-3"></div>
+    </section>
+
+    <!-- SECTION 8: LIVE CRYPTO & REAL MARKET RADAR -->
+    <section id="market-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">100% REAL LIVE PUBLIC API</span>
+          <h2 class="section-title">Live Crypto &amp; <span class="accent">Global Market Radar</span></h2>
+          <p class="section-subtitle">
+            Real-time USD &amp; INR prices straight from CoinGecko's public API — zero fake numbers.
+            <span id="crypto-source-badge" class="source-pill">Connecting...</span>
+          </p>
+        </div>
+        <div class="head-controls">
+          <button id="refresh-crypto-btn" class="btn btn-sm btn-outline" type="button">↻ Refresh Prices</button>
+        </div>
+      </div>
+
+      <div id="crypto-grid" class="card-grid card-grid-4"></div>
+
+      <div class="vault-header">
+        <h3>📊 Official Market &amp; Stock Portals</h3>
+      </div>
+      <div id="market-platforms-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 9: TOP CODING & LEARNING PLATFORMS -->
+    <section id="coding-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">BUILD REAL SKILLS</span>
+          <h2 class="section-title">Top Coding &amp; <span class="accent">Learning Platforms</span></h2>
+          <p class="section-subtitle">Verified official sites for Web Dev, DSA, AI/ML, CS Core &amp; Roadmaps — Top 10 marked.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="coding-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 16</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10</button>
+        <button class="filter-pill" data-filter="Web Dev" type="button">Web Dev</button>
+        <button class="filter-pill" data-filter="DSA & Prep" type="button">DSA &amp; Prep</button>
+        <button class="filter-pill" data-filter="AI & Data" type="button">AI &amp; Data</button>
+        <button class="filter-pill" data-filter="CS Core" type="button">CS Core</button>
+      </div>
+
+      <div id="coding-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 10: FREE COURSES & OFFICIAL CERTIFICATES -->
+    <section id="courses-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">OFFICIAL &amp; FREE LEARNING</span>
+          <h2 class="section-title">Free Courses &amp; <span class="accent">Certificate Portals</span></h2>
+          <p class="section-subtitle">SWAYAM, NPTEL (IITs), Microsoft, Google, IBM, Cisco, AWS, GitHub &amp; University tracks.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="courses-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 14</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">🏆 Top 10</button>
+        <button class="filter-pill" data-filter="India" type="button">🇮🇳 India</button>
+        <button class="filter-pill" data-filter="Cloud" type="button">Cloud</button>
+        <button class="filter-pill" data-filter="University" type="button">University</button>
+        <button class="filter-pill" data-filter="Tech" type="button">Tech &amp; AI</button>
+      </div>
+
+      <div id="courses-grid" class="card-grid card-grid-4"></div>
+    </section>
+
+    <!-- SECTION 11: AI REELS & CREATOR WORKFLOW TEMPLATES -->
+    <section id="workflows-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">AUTOMATION &amp; CONTENT LAB</span>
+          <h2 class="section-title">AI Reels &amp; <span class="accent">Creator Workflow Templates</span></h2>
+          <p class="section-subtitle">Real workflow galleries + copyable step-by-step creator &amp; automation blueprints.</p>
+        </div>
+      </div>
+
+      <div id="workflow-sites-grid" class="card-grid card-grid-4"></div>
+
+      <div class="vault-header">
+        <h3>🧩 Copy-Ready Creator Blueprints</h3>
+      </div>
+      <div id="workflow-blueprints-grid" class="card-grid card-grid-2"></div>
+    </section>
+
+    <!-- SECTION 12: TOP 50 PC & ANDROID MODS (100% REAL & SAFE) -->
+    <section id="mods-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">SAFE, OPEN-SOURCE &amp; OFFICIAL MODDING</span>
+          <h2 class="section-title">PC &amp; Android Mods: <span class="accent">Top 50 Real Sites</span></h2>
+          <p class="section-subtitle">25 Legit PC Game/UI Mods + 25 Open-Source Android Customization, ROM &amp; Power-Mod Hubs (zero piracy).</p>
+        </div>
+        <div class="inline-search">
+          <input id="mods-search" type="search" placeholder="Search 50 mod sites..." aria-label="Search PC and Android mods" />
+        </div>
+      </div>
+
+      <div class="filter-bar" id="mods-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 50 Mods</button>
+        <button class="filter-pill" data-filter="PC" type="button">🖥️ PC Mods (25)</button>
+        <button class="filter-pill" data-filter="Android" type="button">📱 Android Mods (25)</button>
+        <button class="filter-pill" data-filter="Top 10" type="button">👑 Top 10 PC</button>
+        <button class="filter-pill" data-filter="Game Mods" type="button">Game Mods</button>
+        <button class="filter-pill" data-filter="Windows UI" type="button">Windows UI</button>
+        <button class="filter-pill" data-filter="Open-Source" type="button">Open-Source</button>
+        <button class="filter-pill" data-filter="Custom ROM" type="button">Custom ROMs</button>
+        <button class="filter-pill" data-filter="Root & Modules" type="button">Root &amp; Modules</button>
+      </div>
+
+      <div id="mods-grid" class="card-grid card-grid-4"></div>
+      <div class="center-action">
+        <button id="mods-toggle-btn" class="btn btn-outline" type="button">Show All 50 Mod Sites</button>
+      </div>
+    </section>
+
+    <!-- SECTION 13: TOP 50 POWER IDEAS & HIDDEN GEMS -->
+    <section id="ideas-section" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">10 UNIQUE CATEGORIES × 5 GEMS</span>
+          <h2 class="section-title">Top 50 <span class="accent">Power Ideas &amp; Hidden Gems</span></h2>
+          <p class="section-subtitle">3D, Audio, UI Fonts, Stock Media, Privacy, Live Space/Earth, Productivity, Books, Free Hosting &amp; Interactive Fun.</p>
+        </div>
+        <div class="inline-search">
+          <input id="ideas-search" type="search" placeholder="Search 50 ideas..." aria-label="Search Top 50 Power Ideas" />
+        </div>
+      </div>
+
+      <div class="filter-bar" id="ideas-filters">
+        <button class="filter-pill active" data-filter="All" type="button">All 50 Ideas</button>
+        <button class="filter-pill" data-filter="3D & Design" type="button">3D &amp; Design</button>
+        <button class="filter-pill" data-filter="Audio & Music" type="button">Audio &amp; Music</button>
+        <button class="filter-pill" data-filter="Fonts & UI" type="button">Fonts &amp; UI</button>
+        <button class="filter-pill" data-filter="Stock Media" type="button">Stock Media</button>
+        <button class="filter-pill" data-filter="Privacy & Security" type="button">Privacy</button>
+        <button class="filter-pill" data-filter="Space & Live Earth" type="button">Space &amp; Earth</button>
+        <button class="filter-pill" data-filter="Productivity" type="button">Productivity</button>
+        <button class="filter-pill" data-filter="Knowledge & Books" type="button">Books &amp; Research</button>
+        <button class="filter-pill" data-filter="Hosting & Dev" type="button">Free Hosting</button>
+        <button class="filter-pill" data-filter="Interactive & Fun" type="button">Interactive Fun</button>
+      </div>
+
+      <div id="ideas-grid" class="card-grid card-grid-4"></div>
+      <div class="center-action">
+        <button id="ideas-toggle-btn" class="btn btn-outline" type="button">Show All 50 Ideas</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer container">
+    <div class="footer-card">
+      <div class="footer-left">
+        <img src="assets/hariom.jpg" alt="Hariom" class="footer-avatar" />
+        <div>
+          <h3 class="footer-title">HARIOM UNIVERSE</h3>
+          <p class="footer-sub">Owned &amp; curated by <strong>Hariom</strong> • Hosted for ultra-fast mobile access via GitHub Pages</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.instagram.com/Hariom_sensei_official/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Instagram: @Hariom_sensei_official
+        </a>
+        <a href="#hero" class="btn btn-ghost btn-sm">↑ Back to Top</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Hariom Universe • Built with live GitHub API &amp; Daily Auto-Update Workflow.</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Quick Mobile Navigation">
+    <a href="#hero" class="dock-item"><span>🏠</span><small>Home</small></a>
+    <a href="#github-radar" class="dock-item"><span>⚡</span><small>GitHub</small></a>
+    <a href="#youtubers-section" class="dock-item"><span>▶️</span><small>Top 100</small></a>
+    <a href="#ai-section" class="dock-item"><span>🤖</span><small>AI</small></a>
+    <a href="#india-section" class="dock-item"><span>🇮🇳</span><small>States</small></a>
+  </nav>
+
+  <!-- Command Palette Search Modal (Ctrl+K) -->
+  <div id="search-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel search-panel" role="dialog" aria-modal="true" aria-label="Global Search">
+      <div class="modal-search-head">
+        <span>🔍</span>
+        <input id="global-search-input" type="search" placeholder="Search everything across Hariom Universe..." autocomplete="off" />
+        <button id="close-search-btn" class="close-btn" type="button" aria-label="Close search">ESC</button>
+      </div>
+      <div id="global-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Saved Bookmarks Drawer -->
+  <div id="bookmarks-modal" class="modal-backdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Saved Bookmarks">
+      <div class="drawer-head">
+        <h3>★ Saved Favorites</h3>
+        <div class="drawer-actions">
+          <button id="clear-bookmarks-btn" class="btn btn-xs btn-ghost" type="button">Clear All</button>
+          <button id="close-bookmarks-btn" class="close-btn" type="button" aria-label="Close bookmarks">✕</button>
+        </div>
+      </div>
+      <div id="bookmarks-list" class="bookmarks-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
