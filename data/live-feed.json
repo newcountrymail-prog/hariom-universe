@@ -1,87 +1,87 @@
 {
-  "updatedAt": "2026-12-23T03:48:26.878Z",
+  "updatedAt": "2026-12-24T03:52:13.215Z",
   "source": "github-actions-daily",
   "topAllTime": [
     {
       "name": "codecrafters-io/build-your-own-x",
-      "stars": 570602,
+      "stars": 570805,
       "language": "Markdown",
       "desc": "Master programming by recreating your favorite technologies from scratch.",
       "url": "https://github.com/codecrafters-io/build-your-own-x"
     },
     {
       "name": "sindresorhus/awesome",
-      "stars": 556992,
+      "stars": 557534,
       "language": "Code",
       "desc": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
       "url": "https://github.com/sindresorhus/awesome"
     },
     {
       "name": "morluto/rea",
-      "stars": 508044,
+      "stars": 509078,
       "language": "TypeScript",
       "desc": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea"
     },
     {
       "name": "public-apis/public-apis",
-      "stars": 505977,
+      "stars": 506104,
       "language": "Python",
       "desc": "A collective list of free APIs",
       "url": "https://github.com/public-apis/public-apis"
     },
     {
       "name": "freeCodeCamp/freeCodeCamp",
-      "stars": 460507,
+      "stars": 460510,
       "language": "TypeScript",
       "desc": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
       "url": "https://github.com/freeCodeCamp/freeCodeCamp"
     },
     {
       "name": "EbookFoundation/free-programming-books",
-      "stars": 404206,
+      "stars": 404256,
       "language": "Python",
       "desc": ":books: Freely available programming books",
       "url": "https://github.com/EbookFoundation/free-programming-books"
     },
     {
       "name": "openclaw/openclaw",
-      "stars": 396638,
+      "stars": 396688,
       "language": "TypeScript",
       "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
       "url": "https://github.com/openclaw/openclaw"
     },
     {
       "name": "donnemartin/system-design-primer",
-      "stars": 381197,
+      "stars": 381310,
       "language": "Python",
       "desc": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
       "url": "https://github.com/donnemartin/system-design-primer"
     },
     {
       "name": "nilbuild/developer-roadmap",
-      "stars": 374399,
+      "stars": 374466,
       "language": "TypeScript",
       "desc": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
       "url": "https://github.com/nilbuild/developer-roadmap"
     },
     {
       "name": "jwasham/coding-interview-university",
-      "stars": 366040,
+      "stars": 366088,
       "language": "Code",
       "desc": "A complete computer science study plan to become a software engineer.",
       "url": "https://github.com/jwasham/coding-interview-university"
     },
     {
       "name": "mattpocock/skills",
-      "stars": 355549,
+      "stars": 356335,
       "language": "Shell",
       "desc": "Skills for Real Engineers. Straight from my .agents directory.",
       "url": "https://github.com/mattpocock/skills"
     },
     {
       "name": "awesome-selfhosted/awesome-selfhosted",
-      "stars": 348898,
+      "stars": 349217,
       "language": "Code",
       "desc": "A list of Free Software network services and web applications which can be hosted on your own servers",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted"
@@ -90,63 +90,63 @@
   "trending": [
     {
       "name": "walidboulanouar/freefall",
-      "stars": 40416,
+      "stars": 41807,
       "language": "Python",
       "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall"
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 36224,
+      "stars": 36962,
       "language": "Rust",
       "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "url": "https://github.com/wrong-nebula/sculta"
     },
     {
       "name": "anthropics/rattle",
-      "stars": 31645,
+      "stars": 32507,
       "language": "Rust",
       "desc": "Trending open-source repository.",
       "url": "https://github.com/anthropics/rattle"
     },
     {
       "name": "the-shop/mitnc",
-      "stars": 22254,
+      "stars": 23565,
       "language": "Code",
       "desc": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "url": "https://github.com/the-shop/mitnc"
     },
     {
       "name": "tiann/iDroid",
-      "stars": 19139,
+      "stars": 20020,
       "language": "C++",
       "desc": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
       "url": "https://github.com/tiann/iDroid"
     },
     {
       "name": "rokartur/rscode",
-      "stars": 15020,
+      "stars": 15544,
       "language": "Rust",
       "desc": "Visual Studio Code, rebuilt in Rust",
       "url": "https://github.com/rokartur/rscode"
     },
     {
       "name": "LewisOrton/tailremote",
-      "stars": 13622,
+      "stars": 15328,
       "language": "C",
       "desc": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.",
       "url": "https://github.com/LewisOrton/tailremote"
     },
     {
       "name": "gary23w/f-ck_data_brokers",
-      "stars": 11410,
+      "stars": 11561,
       "language": "Python",
       "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
       "url": "https://github.com/gary23w/f-ck_data_brokers"
     },
     {
       "name": "jonathanmuller/NoModem",
-      "stars": 10651,
+      "stars": 11065,
       "language": "C",
       "desc": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "url": "https://github.com/jonathanmuller/NoModem"
