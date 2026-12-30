@@ -1,87 +1,87 @@
 {
-  "updatedAt": "2026-12-29T05:04:52.025Z",
+  "updatedAt": "2026-12-30T03:54:34.296Z",
   "source": "github-actions-daily",
   "topAllTime": [
     {
       "name": "codecrafters-io/build-your-own-x",
-      "stars": 571860,
+      "stars": 572123,
       "language": "Markdown",
       "desc": "Master programming by recreating your favorite technologies from scratch.",
       "url": "https://github.com/codecrafters-io/build-your-own-x"
     },
     {
       "name": "sindresorhus/awesome",
-      "stars": 560298,
+      "stars": 560911,
       "language": "Code",
       "desc": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
       "url": "https://github.com/sindresorhus/awesome"
     },
     {
       "name": "morluto/rea",
-      "stars": 514389,
+      "stars": 515880,
       "language": "TypeScript",
       "desc": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea"
     },
     {
       "name": "public-apis/public-apis",
-      "stars": 506927,
+      "stars": 507182,
       "language": "Python",
       "desc": "A collective list of free APIs",
       "url": "https://github.com/public-apis/public-apis"
     },
     {
       "name": "freeCodeCamp/freeCodeCamp",
-      "stars": 460685,
+      "stars": 460716,
       "language": "TypeScript",
       "desc": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
       "url": "https://github.com/freeCodeCamp/freeCodeCamp"
     },
     {
       "name": "EbookFoundation/free-programming-books",
-      "stars": 404542,
+      "stars": 404578,
       "language": "Python",
       "desc": ":books: Freely available programming books",
       "url": "https://github.com/EbookFoundation/free-programming-books"
     },
     {
       "name": "openclaw/openclaw",
-      "stars": 397006,
+      "stars": 397064,
       "language": "TypeScript",
       "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
       "url": "https://github.com/openclaw/openclaw"
     },
     {
       "name": "donnemartin/system-design-primer",
-      "stars": 381963,
+      "stars": 382118,
       "language": "Python",
       "desc": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
       "url": "https://github.com/donnemartin/system-design-primer"
     },
     {
       "name": "nilbuild/developer-roadmap",
-      "stars": 374741,
+      "stars": 374787,
       "language": "TypeScript",
       "desc": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
       "url": "https://github.com/nilbuild/developer-roadmap"
     },
     {
       "name": "jwasham/coding-interview-university",
-      "stars": 366236,
+      "stars": 366295,
       "language": "Code",
       "desc": "A complete computer science study plan to become a software engineer.",
       "url": "https://github.com/jwasham/coding-interview-university"
     },
     {
       "name": "mattpocock/skills",
-      "stars": 359642,
+      "stars": 361074,
       "language": "Shell",
       "desc": "Skills for Real Engineers. Straight from my .agents directory.",
       "url": "https://github.com/mattpocock/skills"
     },
     {
       "name": "awesome-selfhosted/awesome-selfhosted",
-      "stars": 351007,
+      "stars": 351343,
       "language": "Code",
       "desc": "A list of Free Software network services and web applications which can be hosted on your own servers",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted"
@@ -90,63 +90,63 @@
   "trending": [
     {
       "name": "walidboulanouar/freefall",
-      "stars": 46420,
+      "stars": 47147,
       "language": "Python",
       "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall"
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 41346,
+      "stars": 41990,
       "language": "Rust",
       "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "url": "https://github.com/wrong-nebula/sculta"
     },
     {
       "name": "anthropics/rattle",
-      "stars": 34155,
+      "stars": 34387,
       "language": "Rust",
       "desc": "Trending open-source repository.",
       "url": "https://github.com/anthropics/rattle"
     },
     {
       "name": "the-shop/mitnc",
-      "stars": 25880,
+      "stars": 26137,
       "language": "Code",
       "desc": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
       "url": "https://github.com/the-shop/mitnc"
     },
     {
-      "name": "tiann/iDroid",
-      "stars": 22813,
-      "language": "C++",
-      "desc": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
-      "url": "https://github.com/tiann/iDroid"
-    },
-    {
       "name": "anomalyco/blood",
-      "stars": 20510,
+      "stars": 24009,
       "language": "C",
       "desc": "A stupidly fast language for building anything.",
       "url": "https://github.com/anomalyco/blood"
     },
     {
+      "name": "tiann/iDroid",
+      "stars": 23490,
+      "language": "C++",
+      "desc": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
+      "url": "https://github.com/tiann/iDroid"
+    },
+    {
       "name": "LewisOrton/tailremote",
-      "stars": 19551,
+      "stars": 20066,
       "language": "C",
       "desc": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.",
       "url": "https://github.com/LewisOrton/tailremote"
     },
     {
       "name": "jonathanmuller/NoModem",
-      "stars": 12263,
+      "stars": 12359,
       "language": "C",
       "desc": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "url": "https://github.com/jonathanmuller/NoModem"
     },
     {
       "name": "fursonek/smooth",
-      "stars": 10929,
+      "stars": 12228,
       "language": "Rust",
       "desc": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "url": "https://github.com/fursonek/smooth"
