@@ -1,87 +1,87 @@
 {
-  "updatedAt": "2027-01-01T04:18:28.261Z",
+  "updatedAt": "2027-01-02T03:51:46.793Z",
   "source": "github-actions-daily",
   "topAllTime": [
     {
       "name": "codecrafters-io/build-your-own-x",
-      "stars": 572666,
+      "stars": 572915,
       "language": "Markdown",
       "desc": "Master programming by recreating your favorite technologies from scratch.",
       "url": "https://github.com/codecrafters-io/build-your-own-x"
     },
     {
       "name": "sindresorhus/awesome",
-      "stars": 562078,
+      "stars": 562699,
       "language": "Code",
       "desc": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
       "url": "https://github.com/sindresorhus/awesome"
     },
     {
       "name": "morluto/rea",
-      "stars": 518501,
+      "stars": 519656,
       "language": "TypeScript",
       "desc": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea"
     },
     {
       "name": "public-apis/public-apis",
-      "stars": 507636,
+      "stars": 507848,
       "language": "Python",
       "desc": "A collective list of free APIs",
       "url": "https://github.com/public-apis/public-apis"
     },
     {
       "name": "freeCodeCamp/freeCodeCamp",
-      "stars": 460770,
+      "stars": 460804,
       "language": "TypeScript",
       "desc": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
       "url": "https://github.com/freeCodeCamp/freeCodeCamp"
     },
     {
       "name": "EbookFoundation/free-programming-books",
-      "stars": 404653,
+      "stars": 404682,
       "language": "Python",
       "desc": ":books: Freely available programming books",
       "url": "https://github.com/EbookFoundation/free-programming-books"
     },
     {
       "name": "openclaw/openclaw",
-      "stars": 397222,
+      "stars": 397274,
       "language": "TypeScript",
       "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
       "url": "https://github.com/openclaw/openclaw"
     },
     {
       "name": "donnemartin/system-design-primer",
-      "stars": 382451,
+      "stars": 382610,
       "language": "Python",
       "desc": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
       "url": "https://github.com/donnemartin/system-design-primer"
     },
     {
       "name": "nilbuild/developer-roadmap",
-      "stars": 374870,
+      "stars": 374917,
       "language": "TypeScript",
       "desc": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
       "url": "https://github.com/nilbuild/developer-roadmap"
     },
     {
       "name": "jwasham/coding-interview-university",
-      "stars": 366384,
+      "stars": 366431,
       "language": "Code",
       "desc": "A complete computer science study plan to become a software engineer.",
       "url": "https://github.com/jwasham/coding-interview-university"
     },
     {
       "name": "mattpocock/skills",
-      "stars": 363720,
+      "stars": 365020,
       "language": "Shell",
       "desc": "Skills for Real Engineers. Straight from my .agents directory.",
       "url": "https://github.com/mattpocock/skills"
     },
     {
       "name": "awesome-selfhosted/awesome-selfhosted",
-      "stars": 352013,
+      "stars": 352307,
       "language": "Code",
       "desc": "A list of Free Software network services and web applications which can be hosted on your own servers",
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted"
@@ -90,66 +90,66 @@
   "trending": [
     {
       "name": "walidboulanouar/freefall",
-      "stars": 48346,
+      "stars": 48812,
       "language": "Python",
       "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall"
     },
     {
-      "name": "anthropics/rattle",
-      "stars": 34754,
-      "language": "Rust",
-      "desc": "Trending open-source repository.",
-      "url": "https://github.com/anthropics/rattle"
-    },
-    {
       "name": "anomalyco/blood",
-      "stars": 32904,
+      "stars": 36121,
       "language": "C",
       "desc": "A stupidly fast language for building anything.",
       "url": "https://github.com/anomalyco/blood"
     },
     {
+      "name": "anthropics/rattle",
+      "stars": 34872,
+      "language": "Rust",
+      "desc": "Trending open-source repository.",
+      "url": "https://github.com/anthropics/rattle"
+    },
+    {
       "name": "the-shop/mitnc",
-      "stars": 26681,
+      "stars": 26812,
       "language": "Code",
       "desc": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
       "url": "https://github.com/the-shop/mitnc"
     },
     {
       "name": "tiann/iDroid",
-      "stars": 24990,
+      "stars": 25665,
       "language": "C++",
       "desc": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
       "url": "https://github.com/tiann/iDroid"
     },
     {
       "name": "fursonek/smooth",
-      "stars": 14320,
+      "stars": 15607,
       "language": "Rust",
       "desc": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "url": "https://github.com/fursonek/smooth"
     },
     {
       "name": "jonathanmuller/NoModem",
-      "stars": 12544,
+      "stars": 12593,
       "language": "C",
       "desc": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "url": "https://github.com/jonathanmuller/NoModem"
     },
     {
-      "name": "HKUDS/Game-Anything",
-      "stars": 10216,
-      "language": "JavaScript",
-      "desc": "Game-Anything: Play Games. Learn Anything",
-      "url": "https://github.com/HKUDS/Game-Anything"
-    },
-    {
       "name": "saadkamal/opensky",
-      "stars": 10166,
+      "stars": 10328,
       "language": "JavaScript",
       "desc": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "url": "https://github.com/saadkamal/opensky"
+    },
+    {
+      "name": "HKUDS/Game-Anything",
+      "stars": 10307,
+      "language": "JavaScript",
+      "desc": "Game-Anything: Play Games. Learn Anything",
+      "url": "https://github.com/HKUDS/Game-Anything"
     }
   ]
 }
